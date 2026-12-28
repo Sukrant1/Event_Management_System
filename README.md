@@ -1,73 +1,75 @@
 # Event Management System
 
-A full-stack Event Management System built with the MERN stack (MySQL, Express, React, Node.js). This platform allows users to create, discover, and book events, featuring tiered pricing and integrated payment gateways.
+A full-stack prototype for creating events, discovering listings, and booking tiered tickets. Built with a React client, an Express REST API, and a relational MySQL database.
 
-## ✨ Features
+## Features
 
-- **User Authentication:** Secure signup and login using JSON Web Tokens (JWT) and bcrypt password hashing.
-- **Event Management:** Create, view, update, and delete events.
-- **Tiered Pricing:** Support for different ticket tiers (e.g., General, VIP, Premium).
-- **Payment Integration:** Secure checkout flow for paid events using Razorpay.
-- **Responsive UI:** Modern and visually appealing user interface built with React and Vite.
+- User registration and login using JWT authentication and bcrypt password hashing.
+- Event creation, browsing, updating, and deletion.
+- Ticket categories and tiered pricing (General, VIP, Premium).
+- Checkout flow with Razorpay integration for development/testing; no live payment processing is claimed.
+- React/Vite frontend with navigation and API integration.
 
-## 🛠 Tech Stack
+## Architecture
 
-### Frontend
-- React 19
-- Vite
-- React Router DOM
-- Axios
+```mermaid
+flowchart LR
+  U[User] --> C[React / Vite]
+  C -->|HTTP requests| A[Express / Node.js]
+  A --> D[(MySQL)]
+  A -. Checkout flow .-> P[Razorpay test environment]
+```
 
-### Backend
-- Node.js
-- Express
-- MySQL (with `mysql2`)
-- Razorpay (for mock payments & payment gateway integration)
-- JSON Web Tokens (JWT)
-- bcryptjs
+| Layer | Technology |
+| --- | --- |
+| Client | React, Vite, React Router, Axios |
+| API | Node.js, Express |
+| Data | MySQL, mysql2 |
+| Authentication | JWT, bcryptjs |
+| Checkout | Razorpay development integration |
 
-## Getting Started
+## Run locally
 
-### Prerequisites
-- Node.js installed
-- MySQL Server installed and running
+Prerequisites: Node.js and npm, a running MySQL instance, and development credentials for any checkout functionality you plan to test.
 
-### Installation
+```bash
+git clone https://github.com/Sukrant1/Event_Management_System.git
+cd Event_Management_System
+cd server
+npm install
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone <your-repository-url>
-   cd <repository-folder>
-   ```
+Configure the server's local `.env` with the database connection, JWT secret, port, and applicable Razorpay test credentials. Inspect the server configuration for exact variable names. Never commit your `.env` or real credentials.
 
-2. **Setup Backend:**
-   ```bash
-   cd server
-   npm install
-   ```
-   - Create a `.env` file in the `server` directory and add your environment variables (e.g., Database credentials, JWT Secret, Razorpay keys, Port).
+Start the API:
 
-3. **Setup Frontend:**
-   ```bash
-   cd ../client
-   npm install
-   ```
+```bash
+npm run dev
+```
 
-### Running the Application Locally
+In a second terminal, from the repository root:
 
-1. **Start the Backend Server:**
-   ```bash
-   cd server
-   npm run dev
-   ```
+```bash
+cd client
+npm install
+npm run dev
+```
 
-2. **Start the Frontend Development Server:**
-   ```bash
-   cd client
-   npm run dev
-   ```
+Open the development URL printed by Vite (typically http://localhost:5173).
 
-3. Open your browser and navigate to the local URL provided by Vite (usually `http://localhost:5173`).
+## Repository layout
 
-## License
-This project is licensed under the MIT License.
+- `client/`: React frontend and UI.
+- `server/`: Express backend, authentication, data access, and event/checkout logic.
+
+## Suggested smoke test
+
+1. Register a test user and log in.
+2. Create an event with multiple ticket tiers.
+3. Browse the event listing and attempt a booking.
+4. Verify invalid inputs and unauthenticated requests are handled appropriately.
+5. Use test credentials only for checkout. Do not submit a real payment.
+
+## Project status
+
+This is a learning/portfolio prototype. Production hosting, end-to-end test coverage, and live payment processing are not claimed. Next improvements: reproducible database initialization, API regression tests, and a documented deployment path.
